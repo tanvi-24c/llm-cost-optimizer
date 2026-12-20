@@ -153,3 +153,24 @@ export function analyseWorkload(
     annualSavings: monthlySavings * 12, verdict: verdict(monthlySavings),
   };
 }
+
+export interface Option {
+  model: ModelPricing;
+  tier: number;
+  monthly: number;
+}
+
+/** Top options for a line: every acceptable model priced with cache + batch levers. */
+export function rankOptions(
+  line: WorkloadLine, models: ModelPricing[], tiers: TierTable,
+  a: Assumptions = DEFAULT_ASSUMPTIONS, n = 3,
+): Option[] {
+  return candidates(line, models, tiers)
+    .map((model) => ({
+      model,
+      tier: tiers[model.id]?.[line.task] ?? 3,
+      monthly: monthlyCost(model, line, { cache: true, batch: true, a }),
+    }))
+    .sort((x, y) => x.monthly - y.monthly || x.model.id.localeCompare(y.model.id))
+    .slice(0, n);
+}
