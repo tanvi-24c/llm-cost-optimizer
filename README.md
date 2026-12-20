@@ -1,4 +1,4 @@
-# <APP NAME — naam chunna bhi assignment ka hissa hai>
+# BillDiet
 
 > **Status: work in progress.** Live URL, screenshots and demo video are added at the end.
 
