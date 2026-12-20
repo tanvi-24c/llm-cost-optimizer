@@ -31,3 +31,6 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertic
 .fill{background:var(--bar);height:100%}
 .err{color:#c62828;font-size:.9rem}
 .sr{position:absolute;left:-9999px}
+textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;margin-bottom:10px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.inferred{border:2px dashed var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
