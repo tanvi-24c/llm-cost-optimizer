@@ -19,8 +19,9 @@ its natural customers.
 | Results page: headline numbers, per-line breakdown, top 3 options, lever chart | Done |
 | Honest messaging: <$50/mo "small savings", >$1,000/mo Meterline call-out | Done |
 | Shareable URL, no database (the workload lives in the link) + dynamic OG image | Done |
-| Plain-English intake with an LLM + schema validation | Schema done; LLM call TODO |
-| Lead capture, email report, rate limiting, daily spend cap | TODO |
+| Plain-English intake: LLM → Zod validation → editable form with "(estimated)" fields, manual fallback | Done (needs `LLM_API_KEY`; works without it) |
+| Abuse protection on the LLM endpoint: 1,000-char cap, per-IP rate limit, daily spend cap | Done (in-memory; see ARCHITECTURE.md) |
+| Lead capture (Supabase) and emailed report (Resend) | TODO |
 
 Prices for 18 models across 6 providers (Anthropic, OpenAI, Google, Mistral,
 DeepSeek, Together) are in `src/data/models.ts` and traced in `PRICING_SOURCES.md`.
@@ -56,7 +57,7 @@ git clone https://github.com/tanvi-24c/llm-cost-optimizer.git
 cd llm-cost-optimizer
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 21 tests
+npm test           # 28 tests
 npm run build
 ```
 
@@ -65,7 +66,8 @@ Environment variables (copy `.env.example` to `.env.local`; never commit secrets
 | Variable | Needed for | Required now? |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | absolute OG image URLs (set to your deployed URL) | recommended |
-| `LLM_API_KEY`, `DAILY_LLM_BUDGET_USD` | plain-English intake | not yet |
+| `LLM_API_KEY` | plain-English intake (Anthropic key, server only). Without it the form still works | optional |
+| `DAILY_LLM_BUDGET_USD` | daily cap for intake calls (default 3) | optional |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | lead storage | not yet |
 | `RESEND_API_KEY` | report emails | not yet |
 
@@ -83,6 +85,10 @@ Environment variables (copy `.env.example` to `.env.local`; never commit secrets
 5. **Groq is left out rather than guessed.** Its pricing page redirects to the homepage and no official per-model page could be read; Together-hosted open-weight models cover the requirement.
 6. **Quality tiers are provisional, and the app says so.** An early version recommended a 99% saving for a chat workload because a small model sat in the "mid" tier. Tiers need benchmark links (`MODEL_TIERS.md`).
 
+### Cost safety for the AI feature
+
+Set a **monthly spend limit of $5 or less on the API key in the provider console**; that is the real hard cap. The app adds a 1,000-character input cap, a per-IP rate limit and a daily budget reservation, but those live in memory per serverless instance. When any guard trips, the endpoint returns a message and the manual form keeps working.
+
 ## Known limitations
 
 - Quality tiers are judgement calls without benchmark links yet; savings depend on them.
@@ -92,6 +98,6 @@ Environment variables (copy `.env.example` to `.env.local`; never commit secrets
 
 ## Docs
 
-`PRICING_SOURCES.md`, `MODEL_TIERS.md`. Still to write: `ARCHITECTURE.md`, `BUILD_LOG.md`,
-`RETRO.md`, `TESTS.md`, `PROMPTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`,
+`ARCHITECTURE.md`, `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `PROMPTS.md`, `TESTS.md`. Still to write: `BUILD_LOG.md`,
+`RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`,
 `CUSTOMER_CONVERSATIONS.md`, `LANDING_COPY.md`, `METRICS.md`.
