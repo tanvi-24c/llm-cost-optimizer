@@ -57,7 +57,7 @@ git clone https://github.com/tanvi-24c/llm-cost-optimizer.git
 cd llm-cost-optimizer
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 28 tests
+npm test           # 31 tests
 npm run build
 ```
 
