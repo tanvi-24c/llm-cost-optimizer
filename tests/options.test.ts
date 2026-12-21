@@ -30,3 +30,19 @@ describe("real data sanity", () => {
     expect(cheapest.results[0]!.savings.downgrade).toBe(0);
   });
 });
+
+describe("tiers are evidence-based", () => {
+  it("a model without a verified benchmark score is never recommended", () => {
+    for (const id of ["mistral/large-3", "together/glm-5.3", "deepseek/v4-pro"]) {
+      expect(Object.keys(TIERS[id] ?? {})).toHaveLength(0);
+    }
+  });
+  it("tier follows the score: a ~12-score model is never recommended; a 65-score model is tier 1", () => {
+    expect(Object.keys(TIERS["google/gemini-3.5-flash-lite"] ?? {})).toHaveLength(0);
+    expect(TIERS["anthropic/fable-5.2"]?.chat).toBe(1);
+  });
+  it("small models are never recommended for code or agentic work", () => {
+    expect(TIERS["openai/gpt-6-luna"]?.code).toBeUndefined();
+    expect(TIERS["openai/gpt-6-luna"]?.agentic).toBeUndefined();
+  });
+});

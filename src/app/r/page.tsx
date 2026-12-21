@@ -86,12 +86,13 @@ export default async function Report({ searchParams }: Props) {
                   <td>${o.per1k} / ${o.out}</td><td>{usd(o.monthly)}</td></tr>))}</tbody>
             </table>
           </div>
+          <p className="note">Option estimates use caching and batch only. The headline figure also includes routing and the 20% committed discount.</p>
         </section>
       ))}
 
       <p className="note">
         Assumptions: {Math.round(rep.assumptions.cacheHitRate * 100)}% cache hit rate; Meterline committed discount {Math.round(rep.assumptions.committedDiscount * 100)}% flat;
-        routing shares by task type are judgement calls; quality tiers are provisional. Shared link contains only models, volumes and savings. {APP_NAME} is an estimate, not a quote.
+        routing shares by task type are judgement calls; quality tiers follow one benchmark and are not a guarantee for your data. We assume the same token counts on the new model, but reasoning-heavy models can use several times more output tokens, so test on your own traffic before switching. Shared link contains only models, volumes and savings. {APP_NAME} is an estimate, not a quote.
       </p>
       <Link className="btn" href="/">Run another estimate</Link>
     </>

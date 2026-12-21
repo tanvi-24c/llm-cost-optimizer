@@ -83,7 +83,7 @@ Environment variables (copy `.env.example` to `.env.local`; never commit secrets
 3. **Gemini 3.8 Flash uses its 2027-01-01 price.** Google's promo ends 2026-12-31 and the tool launches after that.
 4. **DeepSeek is priced at peak rates** (off-peak is exactly half), the conservative choice.
 5. **Groq is left out rather than guessed.** Its pricing page redirects to the homepage and no official per-model page could be read; Together-hosted open-weight models cover the requirement.
-6. **Quality tiers are provisional, and the app says so.** An early version recommended a 99% saving for a chat workload because a small model sat in the "mid" tier. Tiers need benchmark links (`MODEL_TIERS.md`).
+6. **Quality tiers come from one benchmark, and unsourced models are not recommended.** An early version placed models by vendor class and recommended a 99% saving on a chat workload. Tiers now follow the Artificial Analysis Intelligence Index score (`MODEL_TIERS.md`); models without a verified score stay selectable as your current model but are never recommended.
 
 ### Cost safety for the AI feature
 
@@ -91,10 +91,12 @@ Set a **monthly spend limit of $5 or less on the API key in the provider console
 
 ## Known limitations
 
-- Quality tiers are judgement calls without benchmark links yet; savings depend on them.
+- Quality tiers use one benchmark (max-effort scores, read via aggregators); 7 models have no verified score and are not recommended yet.
 - Long-context surcharges and Gemini explicit-cache storage fees are not modelled.
 - Only the 18 listed models can be selected as "current model".
 - Prices change often; see "checked on" dates in `PRICING_SOURCES.md`.
+
+- The estimate assumes the same token counts on the recommended model. Reasoning models can use several times more output tokens (Artificial Analysis reports Claude Haiku 5.5 at max effort using about 162k output tokens per benchmark task), so real savings can be lower than list-price maths.
 
 ## Docs
 
