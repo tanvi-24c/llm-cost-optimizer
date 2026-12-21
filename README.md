@@ -6,7 +6,7 @@ pricing or routing. Built for **Meterline** (fictional), which sells
 committed-use LLM capacity at a discount, so teams with large inefficient bills are
 its natural customers.
 
-- **Live demo:** TODO (add your Vercel URL)
+- **Live demo:** https://llm-cost-optimizer-weld.vercel.app
 - **Demo video:** TODO
 - **Screenshots:** TODO (input form, results page, shared-link preview)
 
